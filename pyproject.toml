@@ -1,0 +1,27 @@
+[build-system]
+requires = ["setuptools>=68", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "autoclip-local"
+version = "0.1.0"
+description = "Local-first automatic vertical clip cutter (scan/export pipeline)"
+readme = "README.md"
+requires-python = ">=3.10"
+authors = [{ name = "autoclip" }]
+dependencies = []
+
+[project.optional-dependencies]
+reframe = [
+  "ultralytics>=8.2.0",
+  "opencv-python>=4.9.0",
+]
+
+[project.scripts]
+autoclip = "autoclip.cli:main"
+
+[tool.setuptools]
+
+[tool.setuptools.packages.find]
+where = ["."]
+include = ["autoclip*"]
